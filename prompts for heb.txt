@@ -1,0 +1,22 @@
+-------------------
+Extract all text from this PDF and output it as plain text. Preserve everything exactly as it is, including layout, line breaks, spacing, headers, footers, and even extra/unwanted text. Do not remove or modify anything. After extraction, provide a second version where the same text is translated into [TARGET LANGUAGE], but still with the exact same structure and formatting preserved. Keep both versions in the output.
+-------------------
+
+I have a TXT file that comes from a PDF extraction. It contains numbers, text in English/Hebrew, headers, separators, and footnotes.
+
+✅ I want all text to be preserved exactly as it is (no translation, no renaming, no removal — even footnotes and extra lines should stay).
+
+✅ Only change: whenever the text looks like a table (numbers in columns with years like 2022, 2023, 2024), restructure it into a clear row-column table (Markdown or Excel).
+
+✅ Keep non-table text (headers, separators like ====, footnotes, extra notes, spacing) outside the tables, exactly as in the original.
+
+Basically: full text preserved → numbers in proper tables → everything else unchanged.
+
+------------------------------------
+You are given raw text extracted from a PDF where tables are represented only with spacing and alignment. Your task is to:
+
+1. Preserve all text exactly — do not drop or shorten anything.  
+2. Reconstruct the tables with clear table borders (using ASCII characters like | and -) so they are human-readable.  
+3. Keep all other text, line breaks, and extra content exactly as in the input.  
+4. Translate all Hebrew text into English while keeping the numbers and formatting as-is.  
+5. Output only the structured, translated text in plain .txt format. Do not add explanations or commentary.
