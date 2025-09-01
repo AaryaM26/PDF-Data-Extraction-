@@ -1,0 +1,51 @@
+However, the papers offer strong insights into the capabilities of Large Language Models (LLMs) and Multimodal LLMs (MLLMs) to understand and process SVG code, which suggests that such a task could potentially be achieved, albeit with significant effort in prompt engineering or fine-tuning.
+Here's a breakdown of what the research says and how you might approach your task:
+Is Extraction with Formatting and Layout Maintained Possible?
+While not directly addressed for multi-page financial documents, the research indicates that LLMs possess foundational capabilities that are highly relevant to your goal:
+1. SVG as Textual Input: SVGs are inherently XML-based textual descriptions of images. This makes them directly processable by LLMs, which excel at understanding and generating structured text.
+2. Understanding of Visual Elements and Relationships:
+    ◦ LLMs can understand and reason about shapes, colors, and relationships between different elements within an SVG. This is crucial for discerning the structure of a table (e.g., lines forming cells, text within cells) and the overall page layout.
+    ◦ The "SVGenius" benchmark includes "Perceptual QA" tasks that evaluate a model's ability to extract visual cues like shapes, spatial relationships, and quantities from SVG code.
+    ◦ The "Path-Structure Similarity Score (PSS)" metric introduced in SVGenius for evaluating SVG generation explicitly considers "macroscopic visual alignment" (global overlap of shapes) and "microscopic structural correspondence," including "spatial relationship metrics" and "path order scoring". This directly relates to maintaining layout fidelity.
+3. Semantic Understanding: LLMs demonstrate capabilities in "Semantic QA" tasks, which involve higher-level comprehension like function identification or meaning summarization from icons. For a financial document, this might extend to understanding the role of different text blocks or tables.
+4. Generative Capabilities: LLMs can generate SVG code from natural language descriptions or images. This ability to produce structured code (or structured text like markdown) based on an understanding of visual elements is key.
+In essence, the research suggests that LLMs can "read" the visual structure encoded in SVG and reason about it, which is the prerequisite for extracting content while maintaining format and layout. The challenge lies in guiding the LLM to interpret this visual structure as document elements (text, tables) and outputting it in a desired structured text format.
+How to Achieve It and Which Models to Use
+To achieve your task, you would likely need to combine the inherent text processing power of LLMs with careful prompt engineering and potentially fine-tuning on domain-specific data.
+1. Inputting the SVG:
+    ◦ You would feed the raw SVG code of each page of your financial document directly to an LLM as a textual prompt.
+    ◦ Since LLMs process SVG as text, they would see elements like <text x="10" y="20">Your financial data</text>, <rect x="5" y="15" width="100" height="30" style="fill:none;stroke:black;"/>, and <line x1="0" y1="10" x2="100" y2="10"/>.
+2. Leveraging Layout Understanding:
+    ◦ You would instruct the LLM to parse these SVG elements to infer the page layout. For text, it would identify text elements and their positions. For tables, it would need to correlate lines and rectangles (table borders/cells) with nearby text elements.
+    ◦ The LLM's ability to understand "spatial relationships" and "path order" from SVG code could be prompted to reconstruct the visual flow of the document. For instance, text appearing sequentially at increasing Y-coordinates would be recognized as paragraphs, while grid-like arrangements of lines and text would be identified as tables.
+3. Formatting as Markdown (or preserving layout):
+    ◦ This is where the LLM's generative and reasoning capabilities come into play. You would instruct the LLM to output the extracted information in markdown format, maintaining the inferred layout.
+    ◦ For example, it might identify a large text block and output it as a markdown paragraph. For a table, it would need to:
+        ▪ Identify the bounding box of the table.
+        ▪ Extract all text elements within that bounding box.
+        ▪ Infer rows and columns based on the x and y coordinates of text elements and the presence of lines/rectangles.
+        ▪ Generate a markdown table: | Header 1 | Header 2 |\n|---|---|\n| Cell 1 | Cell 2 |.
+Recommended Models (with supporting numbers):
+The papers highlight several models with strong SVG understanding and processing capabilities:
+1. Proprietary LLMs (e.g., GPT-4o, Claude-3.7-Sonnet, Gemini-2.0-Flash):
+    ◦ Why: These models consistently demonstrate superior performance across understanding, editing, and generation tasks, generally outperforming open-source counterparts. They show a better grasp of semantics and low-level information in SVGs.
+    ◦ Achievements:
+        ▪ Claude-3.7-Sonnet leads in understanding tasks, achieving 80.25% in Easy Perceptual QA (PQA) and 77.78% in Easy Semantic QA (SQA). This indicates strong ability to recognize visual features and their meanings.
+        ▪ GPT-4o excels in generation, with high PSS (Path-Structure Similarity Score) of 23.43 in Image-to-SVG generation. The PSS metric is directly relevant as it assesses "macroscopic visual alignment" and "microscopic structural correspondence" (including spatial relationships and path order). This suggests GPT-4o is good at preserving structural layout.
+        ▪ GPT-4 (with SVG input) achieved a non-trivial average accuracy of 48.8% in Visual Question Answering (VQA), and particularly 55.7% in color recognition. GPT4-CoT showed 0.89 average accuracy on visual reasoning, outperforming models specifically trained for the task, and demonstrated robustness to distribution shifts.
+    ◦ Consideration: While powerful, they show performance degradation with increasing SVG complexity. Financial documents can be quite complex.
+2. Reasoning-Enhanced LLMs (e.g., DeepSeek-R1):
+    ◦ Why: These models have been shown to significantly outperform standard LLMs across SVG tasks. The "SVGenius" paper specifically highlights that "reasoning-enhanced training proves more effective than pure scaling for overcoming these limitations" related to complexity. This is highly relevant for interpreting the intricate layout of financial documents.
+    ◦ Achievements:
+        ▪ DeepSeek-R1 achieved 0.957 in Generation and 0.844 in Understanding tasks according to one review.
+        ▪ In "SVGenius", DeepSeek-R1 achieved 74.19% in both Easy PQA and SQA, closely matching proprietary models in some understanding tasks.
+    ◦ Consideration: Even reasoning-enhanced models follow similar degradation trends with increasing complexity, though from a higher baseline.
+3. Fine-tuned Open-Source Models (e.g., Vicuna):
+    ◦ Why: While not as strong as top proprietary models out-of-the-box, fine-tuning can make them highly effective for specific SVG-related tasks. Vicuna, when fine-tuned with SVG representations, was biased towards recognizing shapes. This focused learning could be vital for your specific task if you have a dataset of similar financial document SVGs.
+    ◦ Achievements: Vicuna (fine-tuned with SVG) achieved high accuracy (95.7% on CMNIST-A, 92.9% on CMNIST-B) in image classification, robustly handling distribution shifts.
+Key Challenges and Limitations
+• Absence of Specific Benchmarks: No existing benchmark directly evaluates LLMs on extracting structured text and tables from document-style SVGs with layout preservation. The current benchmarks primarily focus on icons, simple shapes, or charts.
+• SVG Complexity: Real-world SVG images, especially those representing document pages, can be highly complex, containing hundreds or thousands of paths. This can lead to "prohibitively long" sequence lengths for Transformer-based LLMs, posing challenges for processing and inference due to context window limitations.
+• Loss of Fine Details: Converting raster images (like scanned PDFs) into SVG can lead to a loss of fine-grained details, such as textures. For clear text and lines, this might be acceptable, but for very nuanced graphical elements in a financial report, it could be an issue.
+• Low-Level Manipulation: LLMs empirically struggle with low-level SVG manipulations like rotating or scaling an entire image, which require updating much of the SVG code. This indicates limitations in applying global, precise geometric transformations consistently, which might be needed for perfect layout alignment.
+In conclusion, while the provided research does not offer a direct, off-the-shelf solution for your specific problem, it establishes a solid theoretical and empirical basis for using LLMs to understand SVG's structural and spatial information. Your task would be an advanced application, likely requiring state-of-the-art proprietary LLMs or carefully fine-tuned open-source models and sophisticated prompt engineering to translate their SVG understanding into structured text or markdown output that preserves the layout of your financial documents. You'd essentially be pioneering an application based on the foundational capabilities demonstrated.

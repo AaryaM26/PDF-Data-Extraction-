@@ -1,0 +1,153 @@
+LLM Capabilities for SVG Processing and Table Extraction
+
+summary of the three papers 
+1. "An Investigation on LLMs’ Visual Understanding Ability Using SVG for Image-Text Bridging"
+• Name of the paper: "An Investigation on LLMs’ Visual Understanding Ability Using SVG for Image-Text Bridging"
+• Purpose of the paper: This work investigates whether Large Language Models (LLMs) can understand images through the enormous semantic representations they have learned for natural language. It aims to enable LLMs to process images by converting them into Scalable Vector Graphics (SVG) representations, thereby exploring LLMs' capabilities beyond the textual domain, their fundamental limitations, and whether they possess world models.
+• Which models they tried: The primary LLM used for experiments was GPT-4 (including GPT4-brief and GPT4-CoT variations), with GPT-3.5 and Mixtral-8x7B also evaluated for visual question answering. For comparison and specific tasks, they also evaluated other models such as GPT-4V, LLaVA, InstructBLIP, BLIP2, mPLUG owl, MiniGPT4, ConvNeXt, Vicuna, a CNN+MLP model, and Relation Networks.
+• What they were trying to achieve: The researchers sought to understand what LLMs could achieve with an XML-based textual description of images. They tested LLMs on three broad computer vision tasks: (i) visual reasoning and question answering, (ii) image classification under distribution shift and few-shot learning, and (iii) generating new images using visual prompting. They aimed to provide a comprehensive study, including qualitative and quantitative analyses, on various visual understanding and reasoning tasks.
+• How it worked: To enable LLMs to "read" images, raster images were converted into a text-based SVG representation, which is described in XML. LLMs then processed this structured XML code as they would any other code. For visual reasoning, LLMs were given SVG code and questions. For image classification, models were fine-tuned on SVG-converted images or evaluated using zero-shot and one-shot in-context learning with GPT-4. For visual question answering, a dataset of SVG question-answer pairs was collected and used. For generative tasks like visual prompting, LLMs were tasked with identifying transformations (color, shape, style, content) from provided SVG examples and generating consistent output.
+• Key learnings:
+    ◦ LLMs demonstrated a promising capacity to understand and generate visual content when represented in SVG format, often doing a decent job across various tasks.
+    ◦ GPT-CoT's performance in visual reasoning often surpassed models explicitly trained for the task and showed robustness to distribution shifts in shape and color. (CHAIN OF THOUGHTS)
+    ◦ SVG representation, being biased towards shape, helped mitigate issues related to color and background variations in image classification.
+    ◦ LLMs, especially GPT-4, exhibited a reasonable level of SVG understanding in visual question answering, grasping both semantics and low-level information.
+    ◦ LLMs showed robustness to various perturbations in SVG data, such as path shuffling, random coordinate replacement, and random string replacement.
+    ◦ A limitation was noted where the loss of fine details during SVG conversion could lead to a loss of performance for certain tasks, particularly with complex natural images (e.g., furry texture).
+    ◦ LLMs were found to struggle with low-level image manipulation tasks like rotating or scaling an entire image, which require extensive updates to the SVG code.
+
+2. "LEVERAGING LARGE LANGUAGE MODELS FOR SCALABLE VECTOR GRAPHICS PROCESSING: A REVIEW"
+• Name of the paper: "LEVERAGING LARGE LANGUAGE MODELS FOR SCALABLE VECTOR GRAPHICS PROCESSING: A REVIEW"
+• Purpose of the paper: This paper provides a systematic review of existing LLM-based approaches for SVG processing, categorizing them into generation, editing, and understanding tasks. It highlights the strengths and limitations of notable models and analyzes benchmark datasets, ultimately evaluating various LLMs in these domains. The aim is to explore the potential and drawbacks of LLMs in SVG processing and discuss future prospects.
+• Which models they tried: The review discusses specialized models such as IconShop, StrokeNUWA, StarVector, and SVG4LLM. It also covers general-purpose LLMs like GPT-4, LLaMA, and Qwen. For their experimental evaluation, they assessed a diverse range of LLMs, including Deepseek-R1 (and its distilled variants with Llama and Qwen), Codestral-2501, Deepseek-v3, Gemma-2-9B, Gemma-3-27B-it, various Gemini-2.5 previews, several GPT-4.1 and GPT-4o versions, different Llama3.2/Llama4 models, Mistral-NeMo-12B, Mistral-Small-24B, and multiple Qwen-2.5/Qwen-3 models.
+• What they were trying to achieve: The authors aimed to systematize approaches to vector graphics processing with LLMs, verify and reassess prior research findings, and evaluate recently appeared LLMs (including novel reasoning models) for vector graphics tasks. They posited that LLMs are currently the only viable versatile approach for processing vector images.
+• How it worked: The paper systematically reviewed existing LLM-based models and their architectures for SVG generation, editing, and understanding. It discussed how the XML-based, text-based nature of SVG makes it an ideal medium for interaction with LLMs. In their experiments, they utilized author code from benchmarks (SVGEditBench, VGBench, SGP-Bench) and evaluated a diverse set of LLMs, normalizing metrics for consistent comparison.
+• Key learnings:
+    ◦ SVG, as an XML-based text format, is inherently well-suited for integration with LLMs, opening new possibilities for generation, editing, and analysis of vector graphics.
+    ◦ Reasoning-enhanced models significantly outperform standard LLMs across SVG generation and understanding tasks, with models like DeepSeek-R1 demonstrating strong capabilities.
+    ◦ General-purpose LLMs can perform basic SVG-related tasks (code generation, semantic understanding, structural editing), but their effectiveness is inconsistent, especially with intricate vector compositions, partly due to tokenization strategies optimized for textual data.
+    ◦ A significant limitation highlighted is the need for more diverse and richly annotated datasets to further improve LLM capabilities, as current benchmark datasets often lack the complexity found in real-world SVG files.
+    ◦ Current approaches still suffer from artifacts in complex image generation and have limited ability to intuitively edit SVG structures or handle inconsistencies during fine-grained vector manipulation.
+
+3. "SVGenius: Benchmarking LLMs in SVG Understanding, Editing and Generation"
+• Name of the paper: "SVGenius: Benchmarking LLMs in SVG Understanding, Editing and Generation"
+• Purpose of the paper: This paper introduces SVGenius, a comprehensive benchmark to evaluate LLMs' and Multimodal LLMs' capabilities in SVG understanding, editing, and generation. It aims to address the limitations of existing benchmarks, which suffer from limited real-world coverage, lack of complexity stratification, and fragmented evaluation.
+• Which models they tried: 22 mainstream models were assessed, covering different scales, architectures, training paradigms, and accessibility levels. This included proprietary models like GPT-4o, Gemini-2.0-Flash, and Claude-3.7-Sonnet. Open-source models such as DeepSeek-R1, Qwen2.5/3 variants (e.g., Qwen2.5-72B-Ins, QwQ-32B, Qwen3-1.7B/8B/32B), Llama-3.2, and Mistral-Small were evaluated. Specialized SVG systems like Iconshop, StarVector, and LLM4SVG were also included.
+• What they were trying to achieve: SVGenius aims to establish the first systematic evaluation framework for SVG processing, providing crucial insights for developing more capable vector graphics models and advancing automated graphic design applications. They sought to identify performance baselines and key factors influencing SVG processing capabilities.
+• How it worked: The benchmark was built on real-world data from 24 application domains from IconFont. It features a novel complexity stratification framework, organizing samples into Easy, Medium, and Hard levels based on quantitative metrics like path count, control points, and complex commands. Models were evaluated across three progressive dimensions: Understanding (Perceptual QA, Semantic QA), Editing (Bug Fixing, Code Optimization, Style Editing), and Generation (Text-to-SVG, Image-to-SVG, Style Transfer). All models were evaluated under zero-shot settings across the three complexity levels. New metrics like Path-Structure Similarity Score (PSS) and Relative CLIP Consistency (rCLIP) were introduced to capture structural code consistency and semantic degradation, respectively.
+• Key learnings:
+    ◦ Proprietary models consistently achieved superior performance over open-source counterparts, but all models exhibited substantial performance degradation with increasing complexity.
+    ◦ Reasoning-enhanced training strategies significantly improved performance, particularly for generation tasks requiring multi-step planning, proving more effective than pure model scaling for overcoming complexity limitations.
+    ◦ Style transfer emerged as the most challenging capability across all model types, with even state-of-the-art models achieving only modest performance.
+    ◦ There's a "comprehension-creation gap", as understanding tasks consistently exceeded generation performance.
+    ◦ Multimodal architectures outperformed text-only variants in generation, indicating that visual modalities enhance spatial reasoning for SVG generation, although their benefits decreased on complex tasks.
+    ◦ Failure mode analysis revealed scale-dependent weaknesses, progressing from fundamental syntactic failures in small models to semantic limitations in medium models and style abstraction failures in large models. This suggests a need for hierarchical skill development in SVG processing.
+Extracting Data from an SVG Table
+If you have a table from a PDF saved as an SVG file using a tool like Spire.PDF, and you want to extract all the data with its visual look (alignments, rows, columns, and borders), LLMs can be a promising approach:
+1. SVG as Textual Description: SVG files describe images using XML, where geometric objects (like lines for borders, rectangles for cells) and text elements (for data) are defined textually with their properties (coordinates, colors, sizes, fonts). This structured textual format is what LLMs excel at processing.
+2. Understanding Geometric Primitives: LLMs have shown the ability to understand geometric shapes, colors, and the relationships between different elements within an SVG. For a table, this means an LLM could parse <line>, <rect>, or <path> elements that define borders or cell outlines, recognizing their positions and dimensions from attributes like x1, y1, x2, y2, width, height, stroke, and fill.
+3. Extracting Text Data: The actual table data would be contained within <text> elements in the SVG. An LLM can extract this text content and interpret its associated attributes like x, y coordinates and text-anchor to infer its alignment and position within the table structure.
+4. Inferring Structure and Relationships: The core challenge of retaining the "visual look" involves inferring rows, columns, and alignments. The sources indicate that LLMs can perform "mathematical relational operations" and reason about questions concerning object constituents and their relationships. By analyzing the spatial coordinates and dimensions of both text and geometric elements, an LLM could reconstruct the grid-like structure, assign text to specific cells, and determine column/row boundaries based on the borders defined by lines or rectangles.
+5. Handling Complexity: While LLMs show strong understanding capabilities, they can struggle with "intricate compositions" and tasks requiring "precision in SVG syntax". Extracting a table perfectly, especially one with complex layouts or overlapping elements, would test the LLM's ability for highly precise spatial and semantic reasoning from the SVG code.
+In essence, you would feed the SVG XML code to an LLM with a clear prompt requesting it to identify table structures, extract data, and describe or output the data in a structured format that preserves visual layout. The LLM's strength in language understanding and its ability to process structured text makes it suitable for interpreting the SVG's underlying geometric and textual descriptions of the table.
+
+Model Recommendations
+For your task of extracting data from an SVG table with its visual look, given your interest in local and open-source models, I would recommend focusing on reasoning-enhanced Large Language Models (LLMs). The research consistently shows that these models significantly outperform standard LLMs in SVG processing tasks, including understanding.
+Here's a breakdown of models mentioned in the sources that would be relevant:
+1. DeepSeek-R1 (Open-source, Reasoning-enhanced):
+    ◦ Recommendation: Highly recommended. DeepSeek-R1 consistently demonstrates strong capabilities in both generation and understanding tasks related to SVG, often rivaling proprietary models. Its reasoning enhancement suggests it would be adept at the spatial and relational reasoning required to reconstruct a table's visual layout from SVG code.
+    ◦ Version: The sources mention DeepSeek-R1 itself, and also variants like Deepseek-R1-LLama-70B and Deepseek-R1-Qwen-32B. While DeepSeek-R1's core model size isn't specified, these variants indicate it can be integrated with larger foundational models for potentially better performance. For local deployment, you might look for DeepSeek-R1 versions that are feasible for your hardware.
+2. Qwen Models (Open-source, Reasoning-enhanced variants):
+    ◦ Recommendation: Strong contender. Qwen models, particularly the reasoning-enhanced ones like QwQ-32B and Qwen3-32B, show good performance in SVG understanding and editing. QwQ-32B even surpassed some proprietary models in style editing accuracy.
+    ◦ Version: Consider QwQ-32B or Qwen3-32B. These 32B parameter models offer a good balance of capability and might be manageable for local deployment depending on your resources. Smaller versions like Qwen3-8B also exist and are reasoning-enhanced, but generally, larger models perform better.
+3. Llama Models (Open-source):
+    ◦ Recommendation: Consider for larger deployments. While not always at the very top for SVG tasks compared to DeepSeek-R1, larger Llama models generally benefit from scaling.
+    ◦ Version: Llama3.3-70B or Llama4-Maverick (which is 752 points average in) would be better choices than smaller Llama models for complex SVG tasks due to their size, but they would require substantial computational resources for local deployment.
+4. Mixtral-8x7B (Open-source, Mixture-of-Experts):
+    ◦ Recommendation: Worth considering. This model showed stronger SVG understanding capabilities than GPT-3.5, particularly for color recognition. Its Mixture-of-Experts (MoE) architecture can offer high performance while potentially being more efficient than a dense model of equivalent total parameters.
+    ◦ Version: Mixtral-8x7B.
+5. Gemma Models (Open-source):
+    ◦ Recommendation: Potentially lower performance for complex tasks. A Gemma3:12b model (if it exists; Gemma-2-9B and Gemma-3-27B-it are mentioned in the sources) would likely perform better than smaller Gemma models. However, the existing data for Gemma-2-9B in one review paper shows relatively lower performance compared to top reasoning-enhanced models for SVG processing. All models exhibit performance degradation with increasing complexity, so a 12B model might struggle with very intricate table layouts compared to DeepSeek-R1 or larger Qwen models. It would likely exhibit this degradation for complex tables.
+In summary for local and open-source models for SVG table extraction:
+• Top Recommendation: DeepSeek-R1 (and its relevant reasoning-enhanced variants) stands out due to its strong performance in SVG understanding and reasoning tasks.
+• Strong Alternative: QwQ-32B or Qwen3-32B are also excellent choices, offering good performance within the open-source landscape.
+• For higher complexity/resource availability: Consider Llama3.3-70B or Llama4-Maverick if you have the computational power.
+When choosing a specific version, always opt for the largest model you can realistically deploy locally, as performance generally scales with model size, especially for complex tasks. Additionally, prioritize models explicitly noted as reasoning-enhanced for tasks requiring detailed semantic and spatial understanding like table extraction.
+
+
+1. Visual Reasoning (Sort-of-Clevr)
+
+| Model Type                                           | Input | Avg. Accuracy | Notes                                          |
+| ---------------------------------------------------- | ----- | ------------- | ---------------------------------------------- |
+| GPT-4-CoT                                            | SVG   | **0.89**      | Best performer, surpasses task-specific models |
+| GPT-4 brief                                          | SVG   | 0.50          | Weak ternary reasoning                         |
+| GPT-4V                                               | PNG   | 0.59          | Binary stronger than ternary                   |
+| Open-source MLLMs (LLaVA, InstructBLIP, BLIP2, etc.) | PNG   | 0.38–0.46     | Struggle; often guess                          |
+
+3. Visual QA (Large-scale SVG QA)
+
+| Model        | Avg. Accuracy | Strengths                        |
+| ------------ | ------------- | -------------------------------- |
+| GPT-4        | **48.8%**     | Good mix of low-level + semantic |
+| GPT-3.5      | 32.0%         | Above random (25%)               |
+| Mixtral-8x7B | 38.7%         | Strong in color recognition      |
+
+4. SVGenius Benchmark
+a) Understanding (Perceptual QA & Semantic QA)
+
+Claude-3.7-Sonnet, GPT-4o, Gemini-2.0-Flash → Top proprietary
+
+DeepSeek-R1 (reasoning-enhanced) → Competitive with proprietary
+
+Smaller models (Qwen3-1.7B, Llama3.2-3B) → Severe drops, often <30% on medium/hard
+
+b) Editing (Bug Fixing)
+
+| Model             | Easy    | Medium | Hard    | Notes       |
+| ----------------- | ------- | ------ | ------- | ----------- |
+| Claude-3.7-Sonnet | **76%** | 75%    | **69%** | Strongest   |
+| GPT-4o            | 74%     | 49%    | 51%     | Mid         |
+| DeepSeek-R1       | 71%     | 63.8%  | 61.8%   | Competitive |
+| Small Qwen (1.7B) | 22%     | 1.2%   | 0%      | Near fail   |
+
+
+Here are the conclusions from each paper, focusing on SVG extraction, which models excel with SVG, and their achievements:
+
+--------------------------------------------------------------------------------
+1. "An Investigation on LLMs’ Visual Understanding Ability Using SVG for Image-Text Bridging"
+• Overall Conclusion: This paper explores whether Large Language Models (LLMs), typically associated with text, can understand and reason about images when those images are represented as Scalable Vector Graphics (SVG). It demonstrates that LLMs can perform "decently" on various visual tasks using this text-based image representation.
+• SVG Extraction/Conversion: The core methodology involves converting raster images into an XML-based textual SVG format to bridge the gap between visual data and LLM's natural language understanding. This conversion uses techniques like curve tracing algorithms and sometimes integrates segmentation models like SAM.
+• Better Models for SVG:
+    ◦ GPT4-CoT (using SVG input) showed strong visual reasoning capabilities, achieving an average accuracy of 0.89 on the Sort-of-Clevr dataset, even outperforming models specifically trained for the task, and demonstrated robustness to distribution shifts.
+    ◦ Vicuna (fine-tuned with SVG input) achieved high accuracy (99.1% on MNIST, 95.7% on CMNIST-A, 92.9% on CMNIST-B) in image classification, suggesting that SVG representation can bias models towards recognizing shapes effectively.
+    ◦ GPT-4 (with SVG input) achieved a non-trivial average accuracy of 48.8% in Visual Question Answering, showing understanding of both semantics and low-level information, particularly excelling in color recognition (55.7%). It also successfully identified and applied simple shape, color, and size transformations for image generation.
+    ◦ Mixtral-8x7B (open-source, with SVG input) demonstrated stronger SVG understanding (38.7% average VQA accuracy) than GPT-3.5, especially in color recognition.
+• Achievements: This work provides a comprehensive study showing that LLMs can effectively engage in visual reasoning, image classification (robustly handling distribution shifts and few-shot learning), and generative tasks like visual prompting by processing SVG code, opening new research avenues for LLMs in visual domains.
+
+--------------------------------------------------------------------------------
+2. "LEVERAGING LARGE LANGUAGE MODELS FOR SCALABLE VECTOR GRAPHICS PROCESSING: A REVIEW"
+• Overall Conclusion: This paper systematically reviews LLM-based approaches for SVG generation, editing, and understanding, concluding that LLMs offer a versatile and promising approach for vector graphics processing, especially when enhanced with reasoning capabilities.
+• SVG Extraction/Conversion: The review focuses on methods where LLMs directly generate, analyze, and edit SVG code due to its text-based (XML) nature, simplifying user interaction with natural language commands. It explicitly contrasts this with traditional vectorization techniques, which are often slow and produce overly complex outputs.
+• Better Models for SVG:
+    ◦ Reasoning-enhanced models (e.g., DeepSeek-R1) consistently outperform standard LLMs across SVG generation and understanding tasks. DeepSeek-R1 achieved scores of 0.957 in Generation and 0.844 in Understanding. Even distilled versions of these models showed superior performance.
+    ◦ Proprietary models such as GPT-4.1, Gemini-2.5-pro-preview, and GPT-4o generally showed strong performance across all three categories (Generation, Editing, Understanding).
+    ◦ Codestral-2501 achieved an exceptionally high score in Editing (0.889).
+    ◦ Gemma-3-27B-it scored 0.898 in Generation and 0.660 in Understanding, while Gemma-2-9B scored 0.857 in Generation and 0.395 in Understanding.
+    ◦ Llama3.3-70B showed scores of 0.863 in Generation and 0.592 in Understanding.
+    ◦ Specialized models like IconShop are noted for their limitations, often struggling with complexity and long contextual inputs due to simplified training data.
+• Achievements: This review provides a comprehensive categorization of LLM-based SVG processing approaches. It verifies prior research, evaluates newly developed LLMs, and highlights that reasoning-enhanced models are particularly effective. The paper also points out the critical need for more diverse and richly annotated datasets to further improve LLM capabilities in vector graphics.
+
+--------------------------------------------------------------------------------
+3. "SVGenius: Benchmarking LLMs in SVG Understanding, Editing and Generation"
+• Overall Conclusion: SVGenius introduces a comprehensive, complexity-stratified benchmark for evaluating (M)LLMs in SVG understanding, editing, and generation. It reveals that while proprietary models generally outperform open-source ones, all models struggle with increasing complexity, and reasoning-enhanced training is more effective than pure scaling for overcoming these limitations.
+• SVG Extraction/Conversion: For understanding tasks, raw SVGs are initially rendered into standard bitmap images which are then processed by Multimodal LLMs (MLLMs) to generate question-answer pairs. For the Image-to-SVG generation task, models are specifically required to generate SVG code from both a provided raster image and a natural language description. The benchmark dataset itself is built on real-world vector icons from IconFont.
+• Better Models for SVG:
+    ◦ Proprietary models (e.g., Claude-3.7-Sonnet, GPT-4o, Gemini-2.0-Flash) consistently show superior performance across understanding, editing, and generation, but all experience significant performance degradation as SVG complexity increases.
+    ◦ Reasoning-enhanced models (e.g., DeepSeek-R1) show remarkable improvements, with DeepSeek-R1 achieving 74.19% in both Easy Perceptual QA and Semantic QA, closely matching the performance of proprietary models in some understanding tasks.
+    ◦ Claude-3.7-Sonnet generally leads in understanding tasks (e.g., 80.25% Easy PQA, 77.78% Easy SQA) and bug fixing (76% accuracy).
+    ◦ GPT-4o excels in generation, achieving 20.35 HPS and 19.72 PSS in Text-to-SVG, and 23.43 PSS in Image-to-SVG.
+    ◦ QwQ-32B achieved an impressive 91.14% style editing accuracy, surpassing many proprietary models in this specific task.
+    ◦ Open-source models show varying performance, with smaller ones (e.g., Qwen3-1.7B) exhibiting fundamental syntactic failures and struggling significantly with complex tasks (e.g., 0% bug fixing accuracy on hard tasks).
+• Achievements: SVGenius establishes the first comprehensive evaluation framework for SVG processing, featuring real-world data and systematic complexity stratification. It identifies style transfer as the most challenging capability for all models. The findings emphasize that while scaling helps, reasoning-enhanced training is crucial for developing more robust SVG processing capabilities in LLMs, especially to handle the hierarchical structure and semantic relationships within SVG code.
+
+
